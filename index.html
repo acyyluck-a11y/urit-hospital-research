@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>优利特医院科研项目月度信息库</title>
+  <link rel="stylesheet" href="styles.css?v=20260810d" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-label="优利特 URIT">
+          <span class="brand-mark-word">URIT</span>
+          <span class="brand-mark-cn">优利特</span>
+        </div>
+        <div>
+          <h1>优利特医院科研项目月度信息库</h1>
+          <p>公开纵向课题申报信息整理</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="editionSelect">月份版本</label>
+      <select id="editionSelect" class="select"></select>
+
+      <div class="side-block">
+        <div class="side-title">省份浏览</div>
+        <div id="provinceList" class="province-list"></div>
+      </div>
+
+      <div class="notice">
+        <strong>使用说明</strong>
+        <span>默认只展示当前版本仍可关注的信息；历史版本用于追溯，不作为当月申报依据。</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">医院共享版</div>
+          <h2 id="pageTitle">2026年8月版</h2>
+          <p id="pageSubtitle">按省份浏览当前可关注的纵向课题信息</p>
+        </div>
+        <div class="topbar-right">
+          <div class="brand-signature">
+            <span class="brand-signature-mark">URIT</span>
+            <span>优利特｜医院科研协作参考</span>
+          </div>
+          <div class="top-actions">
+            <input id="searchInput" class="search" type="search" placeholder="搜索项目、省份、主管部门" />
+            <button id="currentOnlyBtn" class="toggle active" type="button">只看当前可关注</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="trust-strip" aria-label="公开信息核验口径">
+        <div class="trust-title"><span class="trust-dot"></span>公开信息核验口径</div>
+        <p>项目名称、主管部门、截止时间和状态均以页面中的官方通知为依据；“发布跟踪”不等同于已开放申报。</p>
+        <span class="trust-date">数据更新：2026-08-10</span>
+      </section>
+
+      <section class="summary-grid" aria-label="月度概览">
+        <div class="metric">
+          <span id="metricProvinceLabel">有信息地区</span>
+          <strong id="metricProvince">0</strong>
+        </div>
+        <div class="metric">
+          <span id="metricOpenLabel">可关注项目</span>
+          <strong id="metricOpen">0</strong>
+        </div>
+        <div class="metric">
+          <span id="metricDeadlineLabel">最近截止</span>
+          <strong id="metricDeadline">-</strong>
+        </div>
+        <div class="metric">
+          <span id="metricVerifiedLabel">最后核验</span>
+          <strong id="metricVerified">-</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="deadlineTitle">临近截止提醒</h3>
+            <p>按申报截止时间排序，便于医院科研处和临床科室优先处理。</p>
+          </div>
+        </div>
+        <div id="deadlineList" class="deadline-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 id="provinceTitle">全部省份</h3>
+            <p id="provinceHint">选择左侧省份后查看该地区项目。</p>
+          </div>
+        </div>
+        <div id="projectList" class="project-list"></div>
+      </section>
+
+      <footer class="footer">
+        <strong>优利特｜医院科研协作参考</strong><br />
+        本页面仅整理公开渠道发布的科研项目申报信息，供医院科研人员选题和申报前参考。具体申报条件、截止时间和材料要求以主管部门官方通知为准。
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js?v=20260810d"></script>
+</body>
+</html>
