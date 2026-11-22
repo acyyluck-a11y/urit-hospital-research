@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>优利特医院科研项目参考平台</title>
-  <link rel="stylesheet" href="styles.css?v=20260901" />
+  <link rel="stylesheet" href="styles.css?v=20261122" />
 </head>
 <body>
   <div class="app-shell">
@@ -24,13 +24,25 @@
       <select id="editionSelect" class="select"></select>
 
       <div class="side-block">
+        <label class="field-label" for="themeSelect">研究主题</label>
+        <select id="themeSelect" class="select">
+          <option value="全部">全部研究主题</option>
+          <option value="四大慢病">四大慢病相关</option>
+          <option value="癌症">癌症</option>
+          <option value="心脑血管疾病">心脑血管疾病</option>
+          <option value="呼吸系统疾病">呼吸系统疾病</option>
+          <option value="代谢性疾病">代谢性疾病</option>
+        </select>
+      </div>
+
+      <div class="side-block">
         <div class="side-title">省份浏览</div>
         <div id="provinceList" class="province-list"></div>
       </div>
 
       <div class="notice">
-        <strong>使用说明</strong>
-        <span>默认展示当月申报及前期信息；历史版本仅供查阅，不作为当前申报依据。</span>
+        <strong>申报提醒</strong>
+        <span>医院内部审核、伦理审查及推荐截止可能早于系统截止，请提前与本单位科研部门确认。</span>
       </div>
     </aside>
 
@@ -38,7 +50,7 @@
       <header class="topbar">
         <div>
           <div class="eyebrow">医院科研项目参考</div>
-          <h2 id="pageTitle">2026年9月版</h2>
+          <h2 id="pageTitle">2026年11月版</h2>
           <p id="pageSubtitle">按省份浏览公开科研项目申报信息</p>
         </div>
         <div class="topbar-right">
@@ -47,16 +59,22 @@
             <span>优利特｜医院科研项目参考</span>
           </div>
           <div class="top-actions">
-            <input id="searchInput" class="search" type="search" placeholder="搜索项目、省份、主管部门" />
-            <button id="currentOnlyBtn" class="toggle active" type="button">查看当月申报信息</button>
+            <input id="searchInput" class="search" type="search" placeholder="搜索项目、病种、主管部门" aria-label="搜索项目信息" />
+            <label class="current-filter"><input id="currentOnlyBtn" type="checkbox" checked />隐藏已截止</label>
           </div>
         </div>
       </header>
 
       <section class="trust-strip" aria-label="信息来源与核验说明">
         <div class="trust-title"><span class="trust-dot"></span>信息来源与核验说明</div>
-        <p>本平台依据主管部门公开通知整理项目名称、申报主体、截止时间及研究方向；前期征集或预通知不等同于正式开放申报。</p>
-        <span class="trust-date">数据更新：2026-09-01</span>
+        <p>依据主管部门及医院、高校公开通知整理。指南明确方向、交叉研究和自主选题参考分别标注；所有申报资格以正式指南为准。</p>
+        <span class="trust-date">版本更新：2026-11-22｜来源核验：2026-11-21</span>
+      </section>
+
+      <section id="focusNotice" class="focus-notice" aria-label="四大慢病申报提醒">
+        <strong>四大慢病重点关注</strong>
+        <p>已收录的国家四大慢病重大专项2027年度该轮申报已于9月20日16:00截止，本次未核到重新开放依据。11月相关项目包括地方四类疾病研究及肝癌等临床研究，不代表该国家重大专项新一轮申报；临床科研专项的项目级别须由本单位确认。</p>
+        <button id="septemberArchiveBtn" type="button" class="text-link">查看9月专项归档</button>
       </section>
 
       <section class="summary-grid" aria-label="月度概览">
@@ -105,6 +123,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=20260901"></script>
+  <script src="app.js?v=20261122"></script>
 </body>
 </html>

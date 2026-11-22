@@ -4,6 +4,314 @@ const ALL_PROVINCES = [
   "广西", "海南", "四川", "贵州", "云南", "西藏", "陕西", "甘肃", "青海", "宁夏", "新疆"
 ];
 
+const NOVEMBER_PROJECTS = [
+  {
+    province: "内蒙古", scope: "province", name: "2027年重点研发和成果转化计划（社会公益领域）",
+    department: "内蒙古自治区科学技术厅", status: "open", statusLabel: "即将截止",
+    deadline: "2026-11-22 16:00", verifiedAt: "2026-11-21",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "公开指南方向1101至1104明确列出四类疾病",
+    applicant: "由内蒙古自治区企事业单位牵头；区外单位可合作参与。具体负责人条件和单位审核节点须核对完整指南。",
+    direction: "恶性肿瘤精准诊疗、心脑血管疾病、呼吸系统疾病、内分泌与代谢性疾病防治技术研究。",
+    collaboration: "已临近截止，仅适合已完成主要准备且仍能通过单位审核的团队。医院可联合科研院所、企业开展研究，须覆盖所选指南任务。",
+    url: "https://ist.cpu.edu.cn/info/1075/26551.htm", sourceLabel: "查看中国药科大学公开转发及指南",
+    extraSources: [{label: "自治区科技厅原通知", url: "https://kjt.nmg.gov.cn/kjdt/tzgg/202610/t20261013_2964272.html"}]
+  },
+  {
+    province: "内蒙古", scope: "province", name: "2027年度内蒙古自治区自然科学基金",
+    department: "内蒙古自治区科学技术厅", status: "open", statusLabel: "即将截止",
+    deadline: "2026-11-22 24:00", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "基础研究项目；具体医学选题须核对类别指南，不作慢病定向认定",
+    applicant: "通过区内自然科学基金依托单位申报，不受理个人直接申请；学历、职称、年龄和在研限项按类别执行。",
+    direction: "医学相关基础研究团队可结合前期成果核对学科与项目类别；重点、部分青年类别另需科技查新报告。",
+    collaboration: "11月22日24:00为申请人填报及依托单位审核提交截止；12月2日为主管单位推荐截止，不能当作个人申报截止。须先确认院内窗口仍开放。",
+    url: "https://kjj.ordos.gov.cn/kjgz_129901/202611/t20261106_2091699.html", sourceLabel: "查看科技局申报说明"
+  },
+  {
+    province: "江苏", scope: "province", name: "2026年度常州市科技计划：基础研究专项（卫健领域社会资金资助项目）",
+    department: "常州市科学技术局、常州市卫生健康委员会", status: "open", statusLabel: "申报中",
+    deadline: "2026-11-25 17:00", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "以具体指南为准，不能将医疗领域通用方向视为慢病定向资助",
+    applicant: "常州市符合指南及推荐限额的医疗卫生单位；负责人须为正式在职人员，具中级以上职称或相关专业硕士以上学位。",
+    direction: "围绕临床与转化中的科学问题开展目标导向基础研究，突出机制、原理和方法；不宜按一般产品开发或示范推广项目申报。",
+    collaboration: "首次提交11月25日17:00截止；12月15日17:00仅为退回材料补正节点。本项目含企业专项，合作及成果条款须逐项核对。",
+    url: "https://www.changzhou.gov.cn/gi_news/795179384996403"
+  },
+  {
+    province: "内蒙古", scope: "province", name: "2026年度公立医院科研联合基金科技项目",
+    department: "内蒙古医学科学院", status: "open", statusLabel: "须确认医院资格", conditional: true,
+    deadline: "2026-11-25 18:00（依托单位提交）", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "临床科研综合领域，具体疾病方向以申报指南为准",
+    applicant: "符合依托及出资条件的区内公立医院在职在岗人员；拟申报预算总额受单位出资额度限制，不是所有医院均可直接申报。",
+    direction: "临床需求性基础研究、前沿技术开发应用、成果转化及卫生健康管理；分重大、重点、青年和一般项目。",
+    collaboration: "所列为依托单位最终提交时间，个人截止需向医院确认。合作单位不超过3家；涉及人或动物研究须提交伦理批件。",
+    url: "https://www.nmgyy.cn/info/5767.html"
+  },
+  {
+    province: "全国通用", scope: "national", name: "脑科学与类脑研究国家科技重大专项2027年度第一批项目",
+    department: "国家自然科学基金委员会", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-04 16:00", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "脑科学专项，不等同于四大慢病重大专项",
+    applicant: "符合指南的科研院所、高校、企业等独立法人；内地单位须在2025年10月1日前注册。负责人须具高级职称或博士学位，医院资格须逐项核对。",
+    direction: "围绕脑科学与类脑研究指南组织团队，整体覆盖相应方向的研究内容和考核指标；具体任务请登录国科管系统查看。",
+    collaboration: "单位申报12月4日16:00截止，12月8日为推荐单位确认截止。联合团队须签署任务、经费及知识产权协议，并核对联合限项。",
+    url: "https://sbm.pumc.edu.cn/docs/2026-10/b781041bece04caea71b9a2813df27bc.pdf", sourceLabel: "查看医科院公开的申报通知（PDF）"
+  },
+  {
+    province: "全国通用", scope: "national", name: "2026年度肝脏结节多模态超声全流程诊疗路径优化专项研究",
+    department: "国家卫生健康委医药卫生科技发展研究中心", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-09 17:00", verifiedAt: "2026-11-21",
+    themes: ["癌症"], themeBasis: "指南明确包含肝细胞癌分层决策及肝癌预后研究",
+    applicant: "大陆地市级（含）以上三级医疗卫生机构，独立法人且2025年12月31日前注册；负责人具高级职称或博士学位，年龄及限项按指南执行。",
+    direction: "肝脏结节超声数据库、诊断路径验证、肝细胞癌术前分层、肝癌治疗决策与预后模型，共4个方向。",
+    collaboration: "可独立或联合申报，周期2年。属于科技发展中心组织的临床科研项目，并非四大慢病国家重大专项；项目级别认定请咨询医院科研部门。",
+    url: "https://www.dcmst.org.cn/xinxigongkai/457.htm",
+    extraSources: [{label: "完整申报指南（PDF）", url: "https://www.dcmst.org.cn/u/cms/dcmst/202611/02193827ypak.pdf"}]
+  },
+  {
+    province: "全国通用", scope: "national", name: "2026年度基于多模态影像技术的胰腺疾病规范化诊疗体系建设研究",
+    department: "国家卫生健康委医药卫生科技发展研究中心", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-09 17:00", verifiedAt: "2026-11-21",
+    themes: ["癌症"], themeBasis: "部分方向涉及胰腺肿瘤与囊性病变风险分层，并非所有胰腺疾病均属癌症",
+    applicant: "大陆地市级（含）以上三级医疗卫生机构，独立法人且2025年12月31日前注册；负责人须具高级职称或博士学位，并满足年龄、投入时间和限项要求。",
+    direction: "胰腺疾病影像诊断、病理分型与风险分层、超声内镜全流程管理等多中心真实世界研究。",
+    collaboration: "共5个方向，周期3年，可联合协作单位申报。属于科技发展中心临床科研项目，不等同于国家重大专项；须具备对应诊疗与病例数据基础。",
+    url: "https://www.dcmst.org.cn/xinxigongkai/456.htm",
+    extraSources: [{label: "完整申报指南（PDF）", url: "https://www.dcmst.org.cn/u/cms/dcmst/202611/02193011yro7.pdf"}]
+  },
+  {
+    province: "广东", scope: "province", name: "2026年度粤港科技创新联合资助专题",
+    department: "广东省科学技术厅、香港创新科技署", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-11 17:00", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "生物医药与健康领域合作；不作具体慢病定向认定",
+    applicant: "广东注册独立法人创新主体联合指南认可的香港科研机构；至少有一家粤港企业参与，内地企业自筹经费须达到指南要求。医院牵头资格需确认。",
+    direction: "生物医药与健康、创新中药等领域的联合技术研发与成果产业化；医院可评估已有粤港临床科研合作基础。",
+    collaboration: "粤港双方须分别申报同一项目，单方申报无效。广东申报12月11日17:00截止，12月18日是主管部门推荐节点。",
+    url: "https://www.shanwei.gov.cn/swskxjsj/attachment/0/90/90522/1306166.pdf", sourceLabel: "查看广东省科技厅通知及指南（PDF）"
+  },
+  {
+    province: "全国通用", scope: "national", name: "2026年度基于真实世界的难治性类风湿关节炎联合治疗策略优选研究",
+    department: "国家卫生健康委医药卫生科技发展研究中心", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-16 17:00", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "风湿免疫方向，不纳入四大慢病主题标签",
+    applicant: "符合指南的医疗卫生机构及正式任职医务、科研人员；负责人须具高级职称或博士学位，原则上不超过60周岁，须满足中心项目限项要求。",
+    direction: "多中心、前瞻性、非干预性队列，比较难治性类风湿关节炎联合治疗的疗效、安全性及药物经济学。",
+    collaboration: "周期3年，可独立或联合申报，须先完成单位及个人平台注册审核。属于中心临床科研项目，立项级别以医院认定为准。",
+    url: "https://www.dcmst.org.cn/xinxigongkai/458.htm",
+    extraSources: [{label: "完整申报指南（PDF）", url: "https://www.dcmst.org.cn/u/cms/dcmst/202611/04175858z8n6.pdf"}]
+  },
+  {
+    province: "山西", scope: "province", name: "山西省地方高发病防治研究省科技重大专项2026年度项目",
+    department: "山西省卫生健康委员会", status: "open", statusLabel: "申报中",
+    deadline: "2026-12-25 17:30", verifiedAt: "2026-11-21",
+    themes: [], themeBasis: "具体病种任务需核对附件，不仅凭地方高发病名称贴慢病标签",
+    applicant: "具临床应用资质或属于医疗卫生机构的申报单位；须有研究基础、配套资金和组织能力，鼓励符合条件企业及产学研联合体参与。",
+    direction: "本批发布3项技术攻关任务，须整体覆盖所选项目全部研究内容和指标，不能自行替换为一般临床选题。",
+    collaboration: "线上12月25日17:30截止。原通知纸质受理结束年份写为2027年，存在跨年表述，须向主管部门核实，不据此延长线上申报期限。",
+    url: "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/gggs/202611/t20261112_10258421.shtml"
+  }
+];
+
+const OCTOBER_PROJECTS = [
+  {
+    province: "全国通用", scope: "national",
+    name: "2026年度国家自然科学基金专项项目：人工智能驱动的疾病相关肠道微生态失衡识别与因果机制研究",
+    department: "国家自然科学基金委员会",
+    status: "watch", statusLabel: "10月22日开放", opensAt: "2026-10-22 00:00",
+    deadline: "2026-10-28 16:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "代谢性疾病"], themeBasis: "公开研究方向明确相关",
+    applicant: "通过国家自然科学基金依托单位申报；负责人资格、限项及合作单位要求须登录科学基金系统核对完整指南。",
+    direction: "结直肠癌、糖尿病等相关肠道微生态失衡，结合多组学、人工智能与队列研究开展识别、因果机制及干预研究。",
+    collaboration: "系统受理为10月22日至28日16:00。医院可评估临床队列、样本检测、患者分层和机制验证基础；各单位内部截止通常更早。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/142654.html",
+    extraSources: [
+      {label: "申报时间：桂林医科大学通知", url: "https://www.glmu.edu.cn/kjc/info/1080/3685.htm"},
+      {label: "公开研究方向：中国科大通知", url: "https://www.ustc.edu.cn/info/1362/25808.htm"}
+    ]
+  },
+  {
+    province: "广东", scope: "province",
+    name: "2026年度广东省基础与应用基础研究基金省企联合基金：公共卫生与医药健康领域（第二批）",
+    department: "广东省基础与应用基础研究基金委员会",
+    status: "open", statusLabel: "申报中",
+    deadline: "2026-10-19 17:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "代谢性疾病"], themeBasis: "万孚联合基金指南明确相关",
+    applicant: "广东省基金依托单位的全职科研人员；万孚联合基金面向广东省医疗机构，一般项目需中级及以上职称或博士学位，重点项目另有职称及项目经历要求。",
+    direction: "可重点核对肿瘤标志物、冠脉支架再狭窄预测、糖尿病连续监测、妊娠期糖尿病风险预测，以及人工智能体液细胞识别等具体指南方向。",
+    collaboration: "本批包含万孚、中微联合基金，须逐项对照指南。医院与企业合作前应核对成果和知识产权条款，不能将该基金理解为对所有企业开放的通用合作项目。",
+    url: "https://www.yunfu.gov.cn/yfkjj/gkmlpt/content/2/2041/post_2041005.html",
+    sourceLabel: "查看云浮市科技局转载通知",
+    extraSources: [{label: "万孚联合基金指南（PDF）", url: "https://www.yunfu.gov.cn/yfkjj/attachment/0/135/135602/2041005.pdf"}]
+  },
+  {
+    province: "山西", scope: "province",
+    name: "2026年度山西省中医药科研课题：重大疑难疾病中医药防治方向",
+    department: "山西省卫生健康委员会",
+    status: "watch", statusLabel: "10月8日开放", opensAt: "2026-10-08 00:00",
+    deadline: "2026-10-15 17:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "代谢性疾病"], themeBasis: "通知重点方向明确相关",
+    applicant: "山西省注册满1年的独立法人单位；负责人须具有高级职称或博士学位，并有主持或作为前3名参与省级及以上项目的经历。",
+    direction: "重大疑难疾病中医药防治，涉及心脑血管、恶性肿瘤、代谢性疾病等。医院可围绕中医药临床疗效、机制及客观评价指标组织研究。",
+    collaboration: "10月8日至15日系统填报；每单位限报3项，合作单位不超过1家。注意配套经费要求：非企业不少于1:1，企业不少于1:2。",
+    url: "https://wjw.shanxi.gov.cn/tzgg/gsgg/202609/t20260929_10229169.shtml"
+  },
+  {
+    province: "北京", scope: "province",
+    name: "2026年度北京市自然科学基金第四批项目暨第三批联合基金项目储备",
+    department: "北京市自然科学基金委员会办公室",
+    status: "watch", statusLabel: "10月9日开放", opensAt: "2026-10-09 00:00",
+    deadline: "2026-10-26 16:00", verifiedAt: "2026-10-03",
+    themes: ["癌症"], themeBasis: "指南中的肿瘤方向",
+    applicant: "通过北京市自然科学基金依托单位申报，负责人条件依项目类别执行；尚未完成依托单位注册的单位须注意10月12日16:00注册节点。",
+    direction: "肿瘤免疫治疗中的T细胞命运调控与自动化实验，以及胆管癌异质性背景下的胆道活检取样等。须在联合基金指定指南范围内选题。",
+    collaboration: "申请人10月26日16:00前提交，依托单位10月27日16:00前审核推荐。本次为项目储备，不等同于立项；须先确认医院是否具备依托资格及指南匹配性。",
+    url: "https://kw.beijing.gov.cn/zwgk/zwgksbrl/202609/t20260929_4885657.html",
+    extraSources: [{label: "联合基金项目指南（PDF）", url: "https://kw.beijing.gov.cn/zwgk/zwgksbrl/202609/P020260929604290537431.pdf"}]
+  },
+  {
+    province: "广西", scope: "province",
+    name: "2026年度广西医疗卫生适宜技术开发与推广应用项目（已完成前置审批团队）",
+    department: "广西壮族自治区卫生健康委员会 / 桂林医科大学第二附属医院公开通知",
+    status: "watch", statusLabel: "须核实院内资格", conditional: true,
+    deadline: "2026-10-08（该院电子材料）", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "通知明确列出四类慢病",
+    applicant: "该院公开通知要求负责人为在职人员、年龄不超过58周岁并具副高级及以上职称；其他单位须核对本单位推荐资格和节点。",
+    direction: "通知重点支持代谢性疾病、肿瘤、心脑血管疾病、呼吸系统疾病等防治研究，以及适合县域和基层推广的医疗卫生技术。",
+    collaboration: "仅作已完成前置审批团队的条件性窗口：该院伦理材料9月20日已截止，电子材料10月8日下班前、纸质材料10月12日17:00前。上述日期不是全区统一截止，其他医院须先向科研部门确认，不能据此判断仍可从零申报。",
+    url: "https://hospital2.glmc.edu.cn/info/3551/38411.htm",
+    sourceLabel: "查看医院公开通知及前置条件"
+  },
+  {
+    province: "全国通用", scope: "national",
+    name: "国家自然科学基金联合基金生命健康重大专项2026年度项目",
+    department: "国家自然科学基金委员会",
+    status: "watch", statusLabel: "10月7日开放", opensAt: "2026-10-07 00:00",
+    deadline: "2026-10-10 16:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "呼吸系统疾病"], themeBasis: "部分指南涉及肿瘤及肺损伤，非慢病通用申报",
+    applicant: "面向符合条件的国家自然科学基金依托单位，不限于浙江省；申请人资格和具体任务须进入科学基金系统核对。",
+    direction: "创新药物、高端医疗器械、生物技术和精准医学等方向；公开解读涉及肿瘤相关机制、放射性肺损伤等医学问题。",
+    collaboration: "系统受理为10月7日至10日16:00。医院应先核对完整方向及研究基础，并关注联合基金成果转化与知识产权约定。不能把所有慢病选题都视为符合指南。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/141470.html",
+    extraSources: [
+      {label: "申报时间：天津工业大学通知", url: "https://www.tiangong.edu.cn/2026/0908/c8679a117214/pagem.htm"},
+      {label: "公开方向：瑞金医院通知", url: "https://rjvpn2.rjh.com.cn/2018RJPortal/doc/2026/09/03/74424.shtml"}
+    ]
+  },
+  {
+    province: "全国通用", scope: "national",
+    name: "2026年度国家自然科学基金专项项目：炎症性疾病中细胞焦亡的机制解码与转化医学研究",
+    department: "国家自然科学基金委员会",
+    status: "open", statusLabel: "近期截止",
+    deadline: "2026-10-10 16:00", verifiedAt: "2026-10-03",
+    themes: ["心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "交叉研究参考，不代表指南定向支持三类慢病",
+    applicant: "通过国家自然科学基金依托单位申报，申请条件、限项和指南任务以科学基金系统为准。",
+    direction: "围绕炎症性疾病中的细胞焦亡机制与转化研究。慢病团队可评估自身炎症机制研究基础，但须与完整指南任务逐项匹配。",
+    collaboration: "国家提交截止为10月10日16:00，海南大学通知中的10月8日为该校内部节点。其他医院应以本单位内部安排预留审核时间。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/141370.html",
+    extraSources: [{label: "截止时间依据：海南大学通知", url: "https://scitech.hainanu.edu.cn/info/1069/11933.htm"}]
+  },
+  {
+    province: "全国通用", scope: "national",
+    name: "冠状病毒-宿主免疫互作的全景动态机制与干预策略重大研究计划2026年度项目",
+    department: "国家自然科学基金委员会",
+    status: "open", statusLabel: "近期截止",
+    deadline: "2026-10-08 16:00", verifiedAt: "2026-10-03",
+    themes: ["呼吸系统疾病"], themeBasis: "感染免疫及长新冠交叉方向，非慢性呼吸病专设",
+    applicant: "具有基础研究经历和高级职称的依托单位科研人员；在站博士后、在读研究生及非依托单位人员不得作为申请人。",
+    direction: "冠状病毒与宿主免疫互作、组织损伤、长新冠及相关免疫机制研究。医院可结合规范队列和免疫表型等研究基础核对指南。",
+    collaboration: "申报系统9月30日至10月8日16:00受理。项目重点是冠状病毒免疫机制，不能仅以慢阻肺、哮喘等疾病名称申报。涉及感染样本须满足伦理和生物安全要求。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/141410.html"
+  },
+  {
+    province: "全国通用", scope: "national",
+    name: "组织器官再生修复的信息解码及有序调控重大研究计划2026年度集成项目",
+    department: "国家自然科学基金委员会",
+    status: "open", statusLabel: "近期截止",
+    deadline: "2026-10-08 16:00", verifiedAt: "2026-10-03",
+    themes: ["心脑血管疾病", "呼吸系统疾病"], themeBasis: "器官损伤与修复交叉方向，非慢病专设",
+    applicant: "申请人须有基础研究经历和高级职称；集成项目至少由2个独立实验室或课题组组成，并符合依托单位、限项等要求。",
+    direction: "心、肺、神经、血管等组织器官损伤后的再生、纤维化和病理转归；可结合单细胞、多组学、类器官与人工智能开展集成研究。",
+    collaboration: "10月8日16:00前由依托单位确认提交。2026年本指南支持集成项目，约300万元/项、2年，适合已有多团队协作与成熟研究基础的单位。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/141461.html"
+  },
+  {
+    province: "全国通用", scope: "national",
+    name: "国家自然科学基金医学科学部2026年度专项项目（第一批）",
+    department: "国家自然科学基金委员会医学科学部",
+    status: "watch", statusLabel: "10月9日开放", opensAt: "2026-10-09 00:00",
+    deadline: "2026-10-13 16:00", verifiedAt: "2026-10-03",
+    themes: [], themeBasis: "其他医学方向，不作为四大慢病直接专项",
+    applicant: "通过符合条件的国家自然科学基金依托单位申报，负责人资格及申请类别以系统完整指南为准。",
+    direction: "基于免疫力解码的自身免疫性疾病预警与精准分型；口腔微生态AI解析及其失衡致病机制研究。",
+    collaboration: "系统受理为10月9日至13日16:00。适合有免疫学、临床分型、微生态与人工智能交叉研究基础的医院团队，须先核对具体任务。",
+    url: "https://www.nsfc.gov.cn/p1/3381/2824/141904.html",
+    extraSources: [{label: "申报时间：桂林医科大学通知", url: "https://www.glmu.edu.cn/kjc/info/1080/3682.htm"}]
+  },
+  {
+    province: "上海", scope: "province",
+    name: "2026年度上海市科技产业高质量发展计划：创新药械产品应用示范",
+    department: "上海市科学技术委员会",
+    status: "open", statusLabel: "申报中",
+    deadline: "2026-10-23 16:30", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "按产品适应证匹配，不是四类疾病定向指南",
+    applicant: "上海市符合指南要求的单位；医疗机构牵头方向通常要求负责人高级职称，企业须符合药品上市许可持有人或医疗器械注册人等相应条件。",
+    direction: "创新药品与医疗器械应用示范，适合具有符合条件产品和临床应用基础的医院、企业联合团队。",
+    collaboration: "申报窗口9月29日至10月23日16:30。注意产品在沪生产、注册证或批准文件、收费编码及采购承诺等分方向要求；不能把尚未获批的研发产品直接当作应用示范项目申报。",
+    url: "https://kjgl.stcsm.sh.gov.cn/wdcms/xmsb/2024.jhtml"
+  },
+  {
+    province: "江苏", scope: "province",
+    name: "2026年度江苏省中医药科技发展计划项目",
+    department: "江苏省卫生健康委员会 / 江苏省中医药管理局",
+    status: "open", statusLabel: "申报中",
+    deadline: "2026-10-23 17:30", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "中医药选题参考，须符合具体指南",
+    applicant: "江苏省具备中医药科研条件、独立法人资格和独立核算条件的医疗、教学、科研等单位；负责人须在职并符合所选类别条件。",
+    direction: "中医药临床研究、应用基础研究及相关技术创新。慢病团队可结合诊疗优势、客观疗效指标和多中心研究基础核对指南。",
+    collaboration: "网上申报9月28日至10月23日17:30；纸质材料另有10月26日节点，不能代替网上截止。重点项目可关注医工交叉、多学科协作及双负责人等组织要求。",
+    url: "https://wjw.jiangsu.gov.cn/art/2026/9/24/art_49511_11834923.html"
+  },
+  {
+    province: "黑龙江", scope: "province",
+    name: "2026年度黑龙江省医药卫生科技项目（重点、青年及面上类别）",
+    department: "黑龙江省卫生健康委员会",
+    status: "open", statusLabel: "10月5日截止",
+    deadline: "2026-10-05 24:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "医学选题参考，非四类疾病专设",
+    applicant: "黑龙江省符合申报范围的单位及在职科研人员；重点、青年、面上类别分别有职称、学历、年龄等条件，并受单位推荐名额限制。",
+    direction: "医学基础与临床应用研究；可结合慢病诊断、机制、临床评价等方向选题，但须符合具体类别要求与医院研究基础。",
+    collaboration: "公开通知载明系统10月5日24:00关闭，时间紧，仅建议材料成熟且已确认单位审核安排的团队跟进。通知对经费落实有要求，无经费支持的课题不予申报立项，须先确认资助或配套来源。",
+    url: "https://www.qmu.edu.cn/2026/0923/c6215a210685/page.htm",
+    sourceLabel: "查看齐齐哈尔医学院公开通知"
+  },
+  {
+    province: "江西", scope: "province",
+    name: "2027年度江西省自然科学基金项目",
+    department: "江西省科学技术厅",
+    status: "open", statusLabel: "申报中",
+    deadline: "2026-10-29 17:00", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "基础研究选题参考，非慢病定向专项",
+    applicant: "注册满1年、具有独立法人资格和基础研究条件的企事业单位；申请人须为实际工作单位在职在岗人员，通常需高级职称、博士学位或2名同行高级职称专家推荐，青年C类另有规定。",
+    direction: "自然科学基础研究及相关创新选题；医院可围绕疾病机制、标志物和方法学等基础科学问题核对基金类别及指南。",
+    collaboration: "9月29日起填报，申请人截止10月29日17:00。限额推荐及单位内审须提前安排；九江学院10月23日的材料节点仅适用该校，不是全省统一截止。合作研究单位不超过2家。",
+    url: "https://m.jju.edu.cn/info/1044/93258.htm",
+    sourceLabel: "查看九江学院转载通知",
+    extraSources: [{label: "江西省科技管理信息系统", url: "https://kjgl.kjt.jiangxi.gov.cn/#/index"}]
+  },
+  {
+    province: "宁夏", scope: "province",
+    name: "2027年度宁夏回族自治区自然科学基金项目",
+    department: "宁夏回族自治区科学技术厅",
+    status: "open", statusLabel: "申报中",
+    deadline: "2026-10-28（集中受理）", verifiedAt: "2026-10-03",
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"], themeBasis: "基础研究选题参考，非慢病定向专项",
+    applicant: "通过宁夏符合条件的单位申报；分创新群体、重点、青年A类、青年B类、一般项目。各类别有项目经历、年龄及学历职称要求，不能统一套用。",
+    direction: "自然科学领域基础研究与应用基础研究；医院可围绕慢病机制和诊断相关基础科学问题选题，具体支持范围须核对类别指南。",
+    collaboration: "自治区集中受理截止10月28日，通知未明确具体时刻，应提前提交。宁夏医科大学内部材料截止10月21日，其他医院另行确认内审安排；同年度限报1项，未验收基金项目等限项须核对。",
+    url: "https://www.nxmu.edu.cn/kxjsc/info/1063/3808.htm",
+    sourceLabel: "查看宁夏医科大学公开通知"
+  }
+];
+
 const NATIONAL_SEPTEMBER_PROJECTS = [
   {
     province: "全国通用",
@@ -31,7 +339,10 @@ const NATIONAL_SEPTEMBER_PROJECTS = [
     applicant: "医疗机构、科研院所、高等学校和企业等可申报或参与；临床研究类项目由医疗机构牵头。",
     direction: "围绕癌症、心脑血管、呼吸和代谢性疾病的机制、早筛早诊、风险评估、临床研究和示范推广。",
     collaboration: "适合医院围绕真实临床问题组织多中心研究，并结合标志物、检测方法、队列建设和临床评价明确各参与单位任务。",
-    url: "https://service.most.gov.cn/kjjh_tztg_all/20260731/5859.html"
+    themes: ["癌症", "心脑血管疾病", "呼吸系统疾病", "代谢性疾病"],
+    themeBasis: "四大慢病国家重大专项（本轮已截止）",
+    sourceLabel: "查看首都医科大学转载通知",
+    url: "https://www.ccmu.edu.cn/old/ky_12910/a835d194f04340a1bb9f46b9d492c8eb.htm"
   },
   {
     province: "全国通用",
@@ -571,14 +882,29 @@ const PROVINCE_REVIEW_NOTES = {
 };
 
 const DATA = {
-  currentDate: "2026-09-01",
+  currentDate: "2026-11-22",
   editions: [
     {
-      id: "2026-09",
-      label: "2026年9月版",
-      note: "截至2026年9月1日公开信息整理：仅展示仍在申报期或已明确即将开放的项目，具体资格与任务方向请以官方指南为准。",
+      id: "2026-11", label: "2026年11月版",
+      note: "11月22日更新，项目来源核验至11月21日。保留四大慢病重点，默认按北京时间隐藏已截止项目。申报资格、院内审核和项目级别以正式指南及本单位认定为准。",
+      provinces: ALL_PROVINCES, projects: NOVEMBER_PROJECTS,
+      defaultReviewNote: "本版尚未收录该地区已核实的地方申报项目，不代表当地没有项目。以下为符合筛选条件的全国项目；地方信息请同时向医院科研管理部门核对。"
+    },
+    {
+      id: "2026-10",
+      label: "2026年10月归档", archive: true,
+      note: "历史归档：保留10月3日核验的项目及原申报节点，不作为当前申报依据。",
       provinces: ALL_PROVINCES,
-      projects: septemberProjects(),
+      projects: OCTOBER_PROJECTS.map((project) => ({...project, status: "archive", statusLabel: "历史归档"})),
+      defaultReviewNote: "本次检索尚未收录该地区已核实的地方申报项目，不代表当地没有项目。以下保留符合筛选条件的全国项目；地方申报请同时向本单位科研管理部门核对。"
+    },
+    {
+      id: "2026-09",
+      label: "2026年9月归档",
+      archive: true,
+      note: "历史归档：保留9月版收录内容，不能作为当前申报依据。四大慢病国家重大专项2027年度本轮网上申报已于9月20日16:00截止。",
+      provinces: ALL_PROVINCES,
+      projects: septemberProjects().map((project) => ({...project, status: "archive", statusLabel: "历史归档"})),
       defaultReviewNote: "截至2026年9月1日，暂未核到该地区仍在窗口期且与医院科研直接相关的省级公开项目；本页保留全国通用项目，并持续关注当地科技、卫生健康和科研管理部门的正式通知。"
     },
     {
@@ -613,12 +939,15 @@ const DATA = {
 const state = {
   editionId: DATA.editions[0].id,
   province: "全部",
+  theme: "全部",
   currentOnly: true,
   query: ""
 };
 
 const els = {
   editionSelect: document.querySelector("#editionSelect"),
+  themeSelect: document.querySelector("#themeSelect"),
+  focusNotice: document.querySelector("#focusNotice"),
   provinceList: document.querySelector("#provinceList"),
   searchInput: document.querySelector("#searchInput"),
   currentOnlyBtn: document.querySelector("#currentOnlyBtn"),
@@ -658,7 +987,20 @@ function parseDeadline(value) {
   const match = String(value).match(/(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}):(\d{2}))?/);
   if (!match) return null;
   const [, y, m, d, hh = "23", mm = "59"] = match;
-  return new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm));
+  // All published deadlines use Beijing time, independent of the visitor's timezone.
+  return new Date(Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh) - 8, Number(mm), match[4] ? 0 : 59, match[4] ? 0 : 999));
+}
+
+function projectStatus(project) {
+  if (isArchiveEdition()) return {status: "archive", label: "历史归档"};
+  const now = Date.now();
+  const deadline = parseDeadline(project.deadline);
+  if (deadline && deadline.getTime() <= now) return {status: "expired", label: "已截止"};
+  if (project.opensAt) {
+    const opens = parseDeadline(project.opensAt);
+    if (opens && opens.getTime() <= now) return {status: "open", label: "申报中"};
+  }
+  return {status: project.status, label: project.statusLabel};
 }
 
 function filteredProjects() {
@@ -670,7 +1012,9 @@ function filteredProjects() {
       project.province !== state.province &&
       project.scope !== "national"
     ) return false;
-    if (state.currentOnly && project.status === "expired") return false;
+    if (!isArchiveEdition(edition) && state.currentOnly && projectStatus(project).status === "expired") return false;
+    if (state.theme === "四大慢病" && !(project.themes || []).length) return false;
+    if (!["全部", "四大慢病"].includes(state.theme) && !(project.themes || []).includes(state.theme)) return false;
     if (!q) return true;
     return [
       project.province,
@@ -678,7 +1022,9 @@ function filteredProjects() {
       project.department,
       project.direction,
       project.applicant,
-      project.collaboration
+      project.collaboration,
+      (project.themes || []).join(" "),
+      project.themeBasis
     ].join(" ").toLowerCase().includes(q);
   });
 }
@@ -706,11 +1052,11 @@ function renderMetrics(projects) {
   const archiveMode = isArchiveEdition(edition);
   const openProjects = archiveMode
     ? projects.filter((project) => project.status === "archive")
-    : projects.filter((project) => project.status === "open" || project.status === "watch");
+    : projects.filter((project) => ["open", "watch"].includes(projectStatus(project).status));
   const deadlines = openProjects
-    .map((project) => parseDeadline(project.deadline))
-    .filter(Boolean)
-    .sort((a, b) => a - b);
+    .map((project) => ({date: parseDeadline(project.deadline), label: project.deadline.match(/\d{4}-\d{2}-\d{2}/)?.[0]}))
+    .filter((item) => item.date && item.label)
+    .sort((a, b) => a.date - b.date);
   const verified = projects
     .map((project) => project.verifiedAt)
     .filter(Boolean)
@@ -720,21 +1066,14 @@ function renderMetrics(projects) {
   const represented = new Set(
     projects.flatMap((project) => project.scope === "national" ? ALL_PROVINCES : [project.province])
   );
-  els.metricProvinceLabel.textContent = archiveMode ? "归档覆盖地区" : "有信息地区";
-  els.metricOpenLabel.textContent = archiveMode ? "历史归档项目" : "当月申报信息";
+  els.metricProvinceLabel.textContent = archiveMode ? "归档覆盖地区" : "适用地区（含全国项目）";
+  els.metricOpenLabel.textContent = archiveMode ? "历史归档项目" : "申报信息（含条件性窗口）";
   els.metricDeadlineLabel.textContent = archiveMode ? "最后截止" : "最近截止";
   els.metricVerifiedLabel.textContent = archiveMode ? "归档核验" : "最后核验";
-  els.metricProvince.textContent = state.province === "全部" ? represented.size : 1;
+  els.metricProvince.textContent = state.province === "全部" ? represented.size : (projects.length ? 1 : 0);
   els.metricOpen.textContent = openProjects.length;
-  els.metricDeadline.textContent = deadlines.length ? formatDate(deadlines[0]) : "-";
+  els.metricDeadline.textContent = deadlines.length ? deadlines[archiveMode ? deadlines.length - 1 : 0].label : "-";
   els.metricVerified.textContent = verified || "-";
-}
-
-function formatDate(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
 }
 
 function renderDeadlineList(projects) {
@@ -742,7 +1081,7 @@ function renderDeadlineList(projects) {
   const items = projects
     .filter((project) => archiveMode
       ? project.status === "archive"
-      : project.status === "open" || project.status === "watch")
+      : ["open", "watch"].includes(projectStatus(project).status))
     .sort((a, b) => {
       const da = parseDeadline(a.deadline);
       const db = parseDeadline(b.deadline);
@@ -792,7 +1131,7 @@ function renderProjectList(projects) {
           <h4 class="project-title">${project.province}｜${project.name}</h4>
           <p class="project-desc">${project.department}</p>
         </div>
-        <span class="status ${statusClass(project.status)}">${project.statusLabel}</span>
+        <span class="status ${statusClass(projectStatus(project).status)}">${projectStatus(project).label}</span>
       </div>
       <div class="project-meta">
         <div class="meta"><span>申报截止</span><strong>${project.deadline}</strong></div>
@@ -800,8 +1139,12 @@ function renderProjectList(projects) {
         <div class="meta"><span>申报单位及负责人要求</span><strong>${project.applicant}</strong></div>
         <div class="meta"><span>医院相关研究方向</span><strong>${project.direction}</strong></div>
       </div>
+      ${project.themeBasis ? `<p class="theme-note"><strong>主题关联：</strong>${(project.themes || []).join("、") || "其他医学方向"}<br /><span>${project.themeBasis}</span></p>` : ""}
       <p class="project-desc"><strong>申报提示：</strong>${project.collaboration}</p>
-      <a class="source-link" href="${project.url}" target="_blank" rel="noopener">${project.sourceLabel || "查看官方通知与指南"}</a>
+      <div class="source-links">
+        <a class="source-link" href="${project.url}" target="_blank" rel="noopener">${project.sourceLabel || "查看官方通知与指南"}</a>
+        ${(project.extraSources || []).map((source) => `<a class="source-link" href="${source.url}" target="_blank" rel="noopener">${source.label}</a>`).join("")}
+      </div>
     </article>
   `).join("");
 }
@@ -847,14 +1190,14 @@ function render() {
   els.pageSubtitle.textContent = edition.note;
   els.provinceTitle.textContent = state.province === "全部" ? "全部省份" : `${state.province}地区`;
   els.provinceHint.textContent = state.province === "全部"
-    ? "选择左侧省份后查看该地区项目。"
-    : `当前显示${state.province}地区项目。`;
+    ? "全国及地方项目；收录范围不等于各地完整项目清单。"
+    : `当前显示${state.province}地方项目及全国适用项目。`;
   els.deadlineTitle.textContent = archiveMode ? `${edition.label.replace("归档", "")}归档节点` : "近期申报节点";
   els.currentOnlyBtn.disabled = archiveMode;
-  els.currentOnlyBtn.classList.toggle("active", !archiveMode && state.currentOnly);
-  els.currentOnlyBtn.textContent = archiveMode
-    ? "历史归档模式"
-    : state.currentOnly ? "查看当月申报信息" : "显示全部状态";
+  els.currentOnlyBtn.checked = !archiveMode && state.currentOnly;
+  els.themeSelect.value = state.theme;
+  els.themeSelect.disabled = archiveMode;
+  els.focusNotice.hidden = archiveMode;
 
   renderEditionSelect();
   renderProvinceList();
@@ -868,6 +1211,9 @@ function render() {
 els.editionSelect.addEventListener("change", (event) => {
   state.editionId = event.target.value;
   state.province = "全部";
+  state.theme = "全部";
+  state.query = "";
+  els.searchInput.value = "";
   state.currentOnly = !isArchiveEdition();
   render();
 });
@@ -879,8 +1225,23 @@ els.provinceList.addEventListener("click", (event) => {
   render();
 });
 
-els.currentOnlyBtn.addEventListener("click", () => {
-  state.currentOnly = !state.currentOnly;
+els.currentOnlyBtn.addEventListener("change", (event) => {
+  state.currentOnly = event.target.checked;
+  render();
+});
+
+els.themeSelect.addEventListener("change", (event) => {
+  state.theme = event.target.value;
+  render();
+});
+
+document.querySelector("#septemberArchiveBtn").addEventListener("click", () => {
+  state.editionId = "2026-09";
+  state.province = "全部";
+  state.theme = "全部";
+  state.query = "四大慢病";
+  els.searchInput.value = state.query;
+  state.currentOnly = false;
   render();
 });
 
@@ -890,3 +1251,7 @@ els.searchInput.addEventListener("input", (event) => {
 });
 
 render();
+
+// Re-evaluate the published deadlines when a visitor returns to an open tab.
+window.addEventListener("focus", render);
+setInterval(render, 60000);
